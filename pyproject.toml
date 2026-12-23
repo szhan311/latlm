@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "latlm"
+version = "0.1.0"
+description = "Lattice decoders: cross-line parallel generation with one transformer"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.0", "numpy>=1.24"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+stage1 = [
+  "transformers>=4.57",
+  "huggingface-hub>=0.34",
+  "pyarrow>=14",
+]
+
+[project.scripts]
+latlm-stage1 = "latlm.stage1:main"
+
+[tool.setuptools.packages.find]
+include = ["latlm*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

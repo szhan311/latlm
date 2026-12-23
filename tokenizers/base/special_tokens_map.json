@@ -1,0 +1,6 @@
+{
+  "bos_token": "<bos>",
+  "eos_token": "<eol>",
+  "pad_token": "<void>",
+  "sep_token": "<sot>"
+}
