@@ -13,7 +13,8 @@ class LatLMModel(PreTrainedModel):
     config_class = LatLMConfig
     base_model_prefix = "lattice"
     main_input_name = "batch"
-    _tied_weights_keys = ["lattice.lm_head.weight"]
+    # Transformers 5 needs the source of each tied weight; 4.x reads the keys.
+    _tied_weights_keys = {"lattice.lm_head.weight": "lattice.token_embedding.weight"}
 
     def __init__(self, config):
         super().__init__(config)

@@ -6,12 +6,12 @@ import torch
 from transformers import AutoModel, AutoTokenizer
 
 REPO = "Shawn86/LatLM-482M"
-REVISION = "9c0a74960db552c7af9bd438658c705e04b10bf3"
+REVISION = "84e6127d65b89d219430ddfa31a069edffde1d83"
 
 
 @lru_cache(maxsize=1)
 def load():
-    tok = AutoTokenizer.from_pretrained(REPO, revision=REVISION)
+    tok = AutoTokenizer.from_pretrained(REPO, revision=REVISION, trust_remote_code=True)
     model = AutoModel.from_pretrained(REPO, revision=REVISION, trust_remote_code=True)
     return tok, model.to("cuda" if torch.cuda.is_available() else "cpu").eval()
 

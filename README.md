@@ -22,7 +22,8 @@ python -m pytest -q
 The two local tokenizers have 8,192 and 8,268 tokens. The second extends the
 first for reasoning tasks. Training data and checkpoints are separate.
 CUDA kernels use Triton. The optional FlashAttention backend also needs
-`flash_attn`. Use `LATLM_FLEX_ATTENTION=0` to disable FlexAttention.
+`flash_attn`. FlexAttention is off by default. Set
+`LATLM_FLEX_ATTENTION=1` to enable it on supported GPUs.
 
 ## Text modeling
 
@@ -74,7 +75,8 @@ scheduling and `latlm/graph_decode.py` for incremental execution and cache reuse
 
 [Model and usage examples](https://huggingface.co/Shawn86/LatLM-482M)
 
-Install the stage1 dependencies and use Transformers 4.57.3 for the adapter.
+Install the stage1 dependencies and use Transformers 4.57.3 or 5.5.0,
+the two versions tested with the adapter.
 To run a local interface with custom prompts, install Gradio 6.11.0 and run
 `python hf/demo.py`. It downloads a pinned revision of the model and its code.
 

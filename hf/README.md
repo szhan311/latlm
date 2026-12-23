@@ -27,8 +27,8 @@ separate fine-tuning. The model has no chat template or instruction tuning.
 
 ## Generate text
 
-Tested with Python 3.12, PyTorch 2.8 and Transformers 4.57.3. Install
-`torch`, `transformers==4.57.3` and `safetensors`. Inspect the repository
+Tested with PyTorch 2.8 and Transformers 4.57.3 and 5.5.0. Install
+`torch`, `transformers` and `safetensors`. Inspect the repository
 code before enabling custom code. For reproducible use, pin both calls to
 the same reviewed commit using `revision`.
 
@@ -37,12 +37,13 @@ import torch
 from transformers import AutoModel, AutoTokenizer
 
 repo = "Shawn86/LatLM-482M"
-tokenizer = AutoTokenizer.from_pretrained(repo)
+tokenizer = AutoTokenizer.from_pretrained(repo, trust_remote_code=True)
 model = AutoModel.from_pretrained(repo, trust_remote_code=True).eval()
 if torch.cuda.is_available():
     model = model.to("cuda")
 
-print(model.generate_lines(tokenizer, "The history of astronomy", policy="fixed"))
+print(model.generate_lines(tokenizer, "The history of astronomy", policy="fixed",
+                           temperature=0.65, seed=42))
 ```
 
 Use `generate_lines` for the two-dimensional lattice. The forward method
@@ -67,7 +68,7 @@ print(result["cells"], result["rounds"])
 The threshold above is illustrative. The trace records candidate tokens,
 entropy and commitment decisions for each round. Round counts exclude
 the initial prompt, row anchors and padding. Measure latency separately.
-Set `temperature=0` for greedy selection or `max_rounds` for a partial grid.
+Set `temperature=0` (the default) for greedy selection, which often repeats lines, or `max_rounds` for a partial grid.
 
 ## Checkpoint
 

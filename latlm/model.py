@@ -24,7 +24,7 @@ from .data import LatLMBatch, compact_features
 from .lattice import Coordinate, ProductLatticeState
 
 
-_USE_FLEX = os.environ.get("LATLM_FLEX_ATTENTION", "1") != "0"
+_USE_FLEX = os.environ.get("LATLM_FLEX_ATTENTION", "0") != "0"
 _flex_attention = None
 _create_block_mask = None
 if _USE_FLEX:
@@ -51,8 +51,8 @@ def build_lattice_block_mask(batch: LatLMBatch):
     """The lattice's attention rule as a predicate the fused kernel evaluates:
     identical to ``data._make_compact_mask`` plus the optional row window.
     Measured, not assumed: the kernel alone is 5x faster than the dense mask
-    but the full 482M step is 0.94x at batch 64, so the training scripts keep
-    LATLM_FLEX_ATTENTION=0 and this stays a tested, numerically identical
+    but the full 482M step is 0.94x at batch 64, so it is off
+    unless LATLM_FLEX_ATTENTION=1 and stays a tested, numerically identical
     alternative (tests/test_flex_compact.py)."""
 
     # The fused kernel exists for CUDA; on CPU the compiled path fails on

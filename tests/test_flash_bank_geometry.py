@@ -2,6 +2,8 @@
 import pytest
 import torch
 
+pytest.importorskip("flash_attn")
+
 pytestmark = pytest.mark.skipif(not torch.cuda.is_available(), reason='CUDA required')
 
 

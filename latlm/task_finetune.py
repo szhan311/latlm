@@ -29,7 +29,7 @@ def evaluate(model, dataset, device, row_window, batch_size=8, limit=256):
     model.eval()
     total = count = 0.0
     for start in range(0, min(len(dataset), limit), batch_size):
-        items = [dataset[i] for i in range(start, min(start + batch_size, limit))]
+        items = [dataset[i] for i in range(start, min(start + batch_size, limit, len(dataset)))]
         batch = collate(items, row_window, model.void_token_id,
                         column_scale=model.column_scale, row_scale=model.row_scale).to(device)
         logits = model(batch)
@@ -270,7 +270,7 @@ def main() -> None:
         directory / "checkpoint.pt",
     )
     (directory / "report.json").write_text(json.dumps(
-        {"before": before, "best_reasoning_nll": best, "history": history,
+        {"before": before, "best_accuracy": best, "history": history,
          "args": vars(args)}, indent=2))
     print(json.dumps({"output": str(directory), "final": history[-1]}), flush=True)
 
