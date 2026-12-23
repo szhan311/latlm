@@ -1,5 +1,7 @@
 # LatLM
 
+[Project page](https://szhan311.github.io/latlm-page/) · [Hugging Face model](https://huggingface.co/Shawn86/LatLM-482M) · [Interactive Space](https://huggingface.co/spaces/Shawn86/LatLM-Demo)
+
 **Line-Parallel Language Models with Deferred Commitment**
 
 LatLM arranges text in rows. Each round scores the cells whose left and upper
@@ -70,8 +72,7 @@ scheduling and `latlm/graph_decode.py` for incremental execution and cache reuse
 
 ## Hugging Face release
 
-[Model and usage examples](https://huggingface.co/Shawn86/LatLM-482M) ·
-[Interactive replay](https://szhan311.github.io/latlm-page/)
+[Model and usage examples](https://huggingface.co/Shawn86/LatLM-482M)
 
 Install the stage1 dependencies and use Transformers 4.57.3 for the adapter.
 To run a local interface with custom prompts, install Gradio 6.11.0 and run

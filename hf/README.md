@@ -12,6 +12,8 @@ tags:
 
 # LatLM-482M
 
+[Project page](https://szhan311.github.io/latlm-page/) · [GitHub code](https://github.com/szhan311/latlm) · [Interactive Space](https://huggingface.co/spaces/Shawn86/LatLM-Demo)
+
 **Line-Parallel Language Models with Deferred Commitment**
 
 LatLM predicts several lines of a document at once. Tokens occupy a grid.
@@ -22,8 +24,6 @@ decoding schedule changes how many predictions are accepted each round.
 This is the **pretrained text model**. Use a short opening phrase, as you
 would for document completion. Task-specific reasoning results require
 separate fine-tuning. The model has no chat template or instruction tuning.
-
-[Interactive replay](https://huggingface.co/spaces/Shawn86/LatLM-Demo) · [Project page](https://szhan311.github.io/latlm-page/)
 
 ## Generate text
 
